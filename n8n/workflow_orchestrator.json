@@ -1,0 +1,174 @@
+{
+  "name": "QuoteGround orchestrator",
+  "id": "quoteground-orchestrator",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "quoteground-orchestrator-errors"
+  },
+  "nodes": [
+    {
+      "parameters": {
+        "content": "Scheduler only. Python quotes. Business hours are the cron */5 8-18 * * 1-5 (08:00-18:00, Monday-Friday; set the n8n timezone to Europe/Lisbon). Edit that expression to change hours. Leave this workflow inactive until SALESFLOW_API_KEY and the alert SMTP credential are attached in n8n, then activate it.",
+        "height": 220,
+        "width": 420
+      },
+      "id": "note-business-hours",
+      "name": "Business hours",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "*/5 8-18 * * 1-5"
+            }
+          ]
+        }
+      },
+      "id": "schedule-poll",
+      "name": "Every 5 minutes during business hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SALESFLOW_BASE_URL || 'http://salesflow:8000' }}/poll-once",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-SalesFlow-Key",
+              "value": "={{ $env.SALESFLOW_API_KEY }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "post-poll-once",
+      "name": "POST /poll-once",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        280,
+        360
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "status-failed",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "internal_email_failed",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "status-technical",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "technical_failure",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        }
+      },
+      "id": "if-needs-alert",
+      "name": "Alert on failed or technical status",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        560,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $env.SALESFLOW_ALERT_FROM || 'quoteground@example.test' }}",
+        "toEmail": "={{ $env.SALESFLOW_ALERT_TO || 'ops@example.test' }}",
+        "subject": "QuoteGround poll alert",
+        "emailFormat": "text",
+        "text": "={{ 'status=' + ($json.status || '') + ' error_category=' + ($json.error_category || '') }}"
+      },
+      "id": "email-poll-alert",
+      "name": "Email poll alert",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        840,
+        280
+      ],
+      "credentials": {
+        "smtp": {
+          "id": "placeholder-smtp-attach-in-n8n",
+          "name": "SalesFlow alert SMTP (attach in n8n)"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Every 5 minutes during business hours": {
+      "main": [
+        [
+          {
+            "node": "POST /poll-once",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "POST /poll-once": {
+      "main": [
+        [
+          {
+            "node": "Alert on failed or technical status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alert on failed or technical status": {
+      "main": [
+        [
+          {
+            "node": "Email poll alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  }
+}

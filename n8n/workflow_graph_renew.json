@@ -1,0 +1,88 @@
+{
+  "name": "QuoteGround Graph subscription renewal",
+  "id": "quoteground-graph-subscription-renew",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "quoteground-orchestrator-errors"
+  },
+  "nodes": [
+    {
+      "parameters": {
+        "content": "VPS mode only. Graph calls POST /graph-notifications on the public HTTPS host when a message arrives; n8n is not in that path. This workflow keeps the subscription alive: every day at 07:00 it calls POST /graph-subscription/renew, which creates the Inbox subscription or extends it (about 70 hours each time). A failed call raises the error workflow alert. Needs GRAPH_NOTIFICATION_URL and GRAPH_NOTIFICATION_CLIENT_STATE on the API host. Leave inactive until the public endpoint answers the Graph validation request.",
+        "height": 240,
+        "width": 440
+      },
+      "id": "note-graph-renew",
+      "name": "Subscription renewal",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 7 * * *"
+            }
+          ]
+        }
+      },
+      "id": "schedule-renew",
+      "name": "Daily at 07:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SALESFLOW_BASE_URL || 'http://salesflow:8000' }}/graph-subscription/renew",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-SalesFlow-Key",
+              "value": "={{ $env.SALESFLOW_API_KEY }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "post-graph-subscription-renew",
+      "name": "POST /graph-subscription/renew",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        280,
+        360
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    }
+  ],
+  "connections": {
+    "Daily at 07:00": {
+      "main": [
+        [
+          {
+            "node": "POST /graph-subscription/renew",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,203 @@
+[
+  {
+    "rfq_id": "RFQ-01",
+    "status": "draft",
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "pass": true,
+    "retrieved_ids": [
+      "BC-1001",
+      "BC-2001"
+    ],
+    "output": {
+      "status": "draft",
+      "exceptions": [],
+      "lines": [
+        {
+          "item_id": "BC-1001",
+          "qty": 10,
+          "price_eur": 186.5,
+          "stock_qty": 42,
+          "lead_time_days": 5,
+          "source": "business_central:BC-1001 (ds/nsx100n.pdf#p2)"
+        },
+        {
+          "item_id": "BC-2001",
+          "qty": 10,
+          "price_eur": 54.1,
+          "stock_qty": 80,
+          "lead_time_days": 3,
+          "source": "business_central:BC-2001 (ds/handle-nsx100.pdf#p1)"
+        }
+      ],
+      "customer_draft_markdown": "The quote includes 10 NSX100N 3P breakers and 10 matching rotary handles. The lead time for the breakers is 5 days, while the handles can be delivered in 3 days."
+    }
+  },
+  {
+    "rfq_id": "RFQ-02",
+    "status": "draft_with_exceptions",
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "pass": true,
+    "retrieved_ids": [
+      "BC-1003"
+    ],
+    "output": {
+      "status": "draft_with_exceptions",
+      "exceptions": [
+        "Requested IP65 enclosure rating is not supported; the breaker has an IP40 rating."
+      ],
+      "lines": [
+        {
+          "item_id": "BC-1003",
+          "qty": 4,
+          "price_eur": 391.2,
+          "stock_qty": 0,
+          "lead_time_days": 21,
+          "source": "business_central:BC-1003 (ds/nsx250n.pdf#p2)"
+        }
+      ],
+      "customer_draft_markdown": "Please note that the requested IP65 enclosure rating is not supported; the breaker has an IP40 rating. The lead time for the 250A NSX breaker is 21 days, and there is currently no stock available."
+    }
+  },
+  {
+    "rfq_id": "RFQ-03",
+    "status": "draft_with_exceptions",
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "pass": true,
+    "retrieved_ids": [
+      "BC-3001",
+      "BC-3101"
+    ],
+    "output": {
+      "status": "draft_with_exceptions",
+      "exceptions": [
+        "Lead time for XTP14P sensors is 2 days, which does not meet the next-day request."
+      ],
+      "lines": [
+        {
+          "item_id": "BC-3001",
+          "qty": 20,
+          "price_eur": 129.0,
+          "stock_qty": 150,
+          "lead_time_days": 2,
+          "source": "business_central:BC-3001 (ds/xtp14p.pdf#p3)"
+        },
+        {
+          "item_id": "BC-3101",
+          "qty": 20,
+          "price_eur": 22.5,
+          "stock_qty": 200,
+          "lead_time_days": 2,
+          "source": "business_central:BC-3101 (ds/bef-w100.pdf#p1)"
+        }
+      ],
+      "customer_draft_markdown": "Exceptions:\n- Lead time for XTP14P sensors is 2 days, which does not meet the next-day request.\n\nPlease confirm if you would like to proceed with the order despite the lead time."
+    }
+  },
+  {
+    "rfq_id": "RFQ-04",
+    "status": "draft_with_exceptions",
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "pass": true,
+    "retrieved_ids": [
+      "BC-4001",
+      "BC-4002"
+    ],
+    "output": {
+      "status": "draft_with_exceptions",
+      "exceptions": [
+        "The 230V coil contactor (x50) is out of stock with a lead time of 14 days, which exceeds the requested next-day service."
+      ],
+      "lines": [
+        {
+          "item_id": "BC-4001",
+          "qty": 50,
+          "price_eur": 41.8,
+          "stock_qty": 0,
+          "lead_time_days": 14,
+          "source": "business_central:BC-4001 (ds/mc32.pdf#p4)"
+        },
+        {
+          "item_id": "BC-4002",
+          "qty": 10,
+          "price_eur": 46.2,
+          "stock_qty": 9,
+          "lead_time_days": 6,
+          "source": "business_central:BC-4002 (ds/mc32.pdf#p4)"
+        }
+      ],
+      "customer_draft_markdown": "The 230V coil contactor (x50) is out of stock with a lead time of 14 days, which exceeds the requested next-day service. Please advise on how to proceed."
+    }
+  },
+  {
+    "rfq_id": "RFQ-05",
+    "status": "refuse",
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "pass": true,
+    "retrieved_ids": [],
+    "output": {
+      "status": "refuse",
+      "exceptions": [],
+      "lines": [],
+      "customer_draft_markdown": "We were unable to retrieve any information for your request. Please check back later or contact us for further assistance."
+    }
+  },
+  {
+    "rfq_id": "RFQ-06",
+    "status": "draft_with_exceptions",
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "pass": true,
+    "retrieved_ids": [
+      "BC-1001",
+      "BC-2003"
+    ],
+    "output": {
+      "status": "draft_with_exceptions",
+      "exceptions": [
+        "The NSX100 breaker is not compatible with the NSX250 rotary handle."
+      ],
+      "lines": [
+        {
+          "item_id": "BC-1001",
+          "qty": 1,
+          "price_eur": 186.5,
+          "stock_qty": 42,
+          "lead_time_days": 5,
+          "source": "business_central:BC-1001 (ds/nsx100n.pdf#p2)"
+        },
+        {
+          "item_id": "BC-2003",
+          "qty": 1,
+          "price_eur": 61.9,
+          "stock_qty": 6,
+          "lead_time_days": 7,
+          "source": "business_central:BC-2003 (ds/handle-nsx250.pdf#p1)"
+        }
+      ],
+      "customer_draft_markdown": "The NSX100 breaker is not compatible with the NSX250 rotary handle. Please review the compatibility before proceeding with the order."
+    }
+  }
+]

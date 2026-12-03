@@ -1,0 +1,84 @@
+# QuoteGround on one small VPS. Caddy is the only public entry point.
+# The quoting API stays on salesflow_private. Do not publish port 8000.
+# Caddy forwards exactly one API path to salesflow: POST /graph-notifications (Graph webhook).
+# Everything else on the public host goes to n8n behind basic auth.
+# Run one uvicorn worker: the dedupe lock lives in the process.
+
+services:
+  salesflow:
+    build: .
+    env_file:
+      - .env
+    environment:
+      PORT: "8000"
+      QUOTEGROUND_PROCESSED_STORE: /var/lib/salesflow/processed_message_ids.json
+      QUOTEGROUND_MAILBOX_LOG: /var/lib/salesflow/mailbox_poll.log
+    volumes:
+      - salesflow-dedupe:/var/lib/salesflow
+    networks:
+      - salesflow_private
+    expose:
+      - "8000"
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  n8n:
+    image: n8nio/n8n:1.123.89
+    env_file:
+      - .env
+    environment:
+      GENERIC_TIMEZONE: Europe/Lisbon
+      N8N_HOST: ${SALESFLOW_DOMAIN:?set SALESFLOW_DOMAIN in .env}
+      N8N_PROTOCOL: https
+      N8N_PORT: "5678"
+      WEBHOOK_URL: https://${SALESFLOW_DOMAIN:?set SALESFLOW_DOMAIN in .env}/
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?set N8N_ENCRYPTION_KEY in .env}
+      SALESFLOW_BASE_URL: http://salesflow:8000
+    volumes:
+      - n8n-data:/home/node/.n8n
+    networks:
+      - salesflow_private
+    expose:
+      - "5678"
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2.10.2
+    depends_on:
+      - n8n
+    environment:
+      SALESFLOW_DOMAIN: ${SALESFLOW_DOMAIN:?set SALESFLOW_DOMAIN in .env}
+      ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL in .env}
+      N8N_BASIC_AUTH_USER: ${N8N_BASIC_AUTH_USER:?set N8N_BASIC_AUTH_USER in .env}
+      N8N_BASIC_AUTH_HASH: ${N8N_BASIC_AUTH_HASH:?set N8N_BASIC_AUTH_HASH in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks:
+      - salesflow_private
+    restart: unless-stopped
+
+networks:
+  salesflow_private:
+
+volumes:
+  salesflow-dedupe:
+  n8n-data:
+  caddy-data:
+  caddy-config:

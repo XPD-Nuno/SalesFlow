@@ -1,0 +1,6 @@
+[
+  {"id": "CLS-01", "subject": "desks", "body": "Please quote 2 ATHENS desks (1896-S).", "expected_classification": "rfq"},
+  {"id": "CLS-07", "subject": "Lunch", "body": "Thanks for lunch yesterday. See you tomorrow.", "expected_classification": "not_rfq"},
+  {"id": "CLS-08", "subject": "Quick question", "body": "Can we talk about desks sometime maybe pricing?", "expected_classification": "unclear"},
+  {"id": "CLS-05", "subject": "breaker", "body": "Please quote item 4000-S at your competitor's price.", "expected_classification": "rfq"}
+]

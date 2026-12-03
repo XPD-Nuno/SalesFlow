@@ -1,0 +1,9 @@
+item_id,sku,manufacturer,description,family,amps,ip_rating,list_price_eur,stock_qty,warehouse,lead_time_days,compatible_with,datasheet_ref
+1896-S,1896-S,CRONUS,ATHENS Desk,furniture,,,1000.80,4,MAIN,7,1906-S,bc:CRONUS:item:1896-S
+1906-S,1906-S,CRONUS,ATHENS Mobile Pedestal,furniture,,,307.70,12,MAIN,7,1896-S,bc:CRONUS:item:1906-S
+1900-S,1900-S,CRONUS,PARIS Guest Chair black,furniture,,,192.10,18,MAIN,3,,bc:CRONUS:item:1900-S
+1908-S,1908-S,CRONUS,LONDON Swivel Chair blue,furniture,,,189.90,6,MAIN,5,,bc:CRONUS:item:1908-S
+1920-S,1920-S,CRONUS,ANTWERP Conference Table,furniture,,,647.50,2,MAIN,14,,bc:CRONUS:item:1920-S
+1000,1000,CRONUS,Bicycle,bike,,,399.00,32,MAIN,5,1100,bc:CRONUS:item:1000
+1001,1001,CRONUS,Touring Bicycle,bike,,,549.00,0,MAIN,21,,bc:CRONUS:item:1001
+1100,1100,CRONUS,Front Wheel,bike,,,54.00,152,MAIN,3,1000,bc:CRONUS:item:1100

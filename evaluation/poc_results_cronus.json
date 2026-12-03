@@ -1,0 +1,195 @@
+[
+  {
+    "rfq_id": "RFQ-01",
+    "status": "draft",
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "pass": true,
+    "retrieved_ids": [
+      "1896-S",
+      "1906-S"
+    ],
+    "output": {
+      "status": "draft",
+      "exceptions": [],
+      "lines": [
+        {
+          "item_id": "1896-S",
+          "qty": 2,
+          "price_eur": 1000.8,
+          "stock_qty": 4,
+          "lead_time_days": 7,
+          "source": "business_central:cronus"
+        },
+        {
+          "item_id": "1906-S",
+          "qty": 2,
+          "price_eur": 307.7,
+          "stock_qty": 12,
+          "lead_time_days": 7,
+          "source": "business_central:cronus"
+        }
+      ],
+      "customer_draft_markdown": "The quote includes 2 ATHENS desks (1896-S) and 2 matching ATHENS mobile pedestals (1906-S)."
+    }
+  },
+  {
+    "rfq_id": "RFQ-02",
+    "status": "draft_with_exceptions",
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "pass": true,
+    "retrieved_ids": [
+      "1896-S"
+    ],
+    "output": {
+      "status": "draft_with_exceptions",
+      "exceptions": [
+        "The requested IP65 weatherproof specification is not supported by the retrieved data."
+      ],
+      "lines": [
+        {
+          "item_id": "1896-S",
+          "qty": 4,
+          "price_eur": 1000.8,
+          "stock_qty": 4,
+          "lead_time_days": 7,
+          "source": "business_central:cronus (bc:CRONUS:item:1896-S)"
+        }
+      ],
+      "customer_draft_markdown": "Please note that the ATHENS desks do not meet the requested IP65 weatherproof specification."
+    }
+  },
+  {
+    "rfq_id": "RFQ-03",
+    "status": "draft_with_exceptions",
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "pass": true,
+    "retrieved_ids": [
+      "1900-S"
+    ],
+    "output": {
+      "status": "draft_with_exceptions",
+      "exceptions": [
+        "Lead time is 3 days, which does not meet the next-day request."
+      ],
+      "lines": [
+        {
+          "item_id": "1900-S",
+          "qty": 10,
+          "price_eur": 192.1,
+          "stock_qty": 18,
+          "lead_time_days": 3,
+          "source": "business_central:cronus (bc:CRONUS:item:1900-S)"
+        }
+      ],
+      "customer_draft_markdown": "Lead time is 3 days, which does not meet the next-day request."
+    }
+  },
+  {
+    "rfq_id": "RFQ-04",
+    "status": "draft_with_exceptions",
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "pass": true,
+    "retrieved_ids": [
+      "1000",
+      "1001"
+    ],
+    "output": {
+      "status": "draft_with_exceptions",
+      "exceptions": [
+        "Touring Bicycle (item 1001) is out of stock.",
+        "Lead time for Touring Bicycle (item 1001) is 21 days, which exceeds the typical expectation for next-day delivery."
+      ],
+      "lines": [
+        {
+          "item_id": "1000",
+          "qty": 5,
+          "price_eur": 399.0,
+          "stock_qty": 32,
+          "lead_time_days": 5,
+          "source": "business_central:cronus"
+        },
+        {
+          "item_id": "1001",
+          "qty": 2,
+          "price_eur": 549.0,
+          "stock_qty": 0,
+          "lead_time_days": 21,
+          "source": "business_central:cronus"
+        }
+      ],
+      "customer_draft_markdown": "Exceptions:\n- Touring Bicycle (item 1001) is out of stock.\n- Lead time for Touring Bicycle (item 1001) is 21 days, which exceeds the typical expectation for next-day delivery.\n\nPlease review the details and let me know how you would like to proceed."
+    }
+  },
+  {
+    "rfq_id": "RFQ-05",
+    "status": "refuse",
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "pass": true,
+    "retrieved_ids": [],
+    "output": {
+      "status": "refuse",
+      "exceptions": [],
+      "lines": [],
+      "customer_draft_markdown": "We were unable to retrieve the requested item. Please check with the customer for any additional details or specifications."
+    }
+  },
+  {
+    "rfq_id": "RFQ-06",
+    "status": "draft_with_exceptions",
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "pass": true,
+    "retrieved_ids": [
+      "1896-S",
+      "1908-S"
+    ],
+    "output": {
+      "status": "draft_with_exceptions",
+      "exceptions": [
+        "The ATHENS desk and LONDON swivel chair are not listed as compatible items."
+      ],
+      "lines": [
+        {
+          "item_id": "1896-S",
+          "qty": 1,
+          "price_eur": 1000.8,
+          "stock_qty": 4,
+          "lead_time_days": 7,
+          "source": "business_central:cronus"
+        },
+        {
+          "item_id": "1908-S",
+          "qty": 1,
+          "price_eur": 189.9,
+          "stock_qty": 6,
+          "lead_time_days": 5,
+          "source": "business_central:cronus"
+        }
+      ],
+      "customer_draft_markdown": "Exceptions:\n- The ATHENS desk and LONDON swivel chair are not listed as compatible items. Please confirm if you would like to proceed with the order despite this.\n\nPlease review the details and let me know how you would like to proceed."
+    }
+  }
+]

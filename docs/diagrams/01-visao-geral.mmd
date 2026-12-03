@@ -1,0 +1,18 @@
+%%{init: {"flowchart": {"curve": "basis", "nodeSpacing": 36, "rankSpacing": 70, "htmlLabels": true}, "theme": "neutral"}}%%
+flowchart LR
+  Cliente["Cliente"] -->|RFQ| Comercial["Comercial"]
+  Comercial -->|reencaminha| Caixa["Caixa dedicada"]
+  Caixa --> Graph["Microsoft Graph"]
+  Graph -->|mensagens novas| Poller["Poller Python"]
+  Poller --> Pipeline["Pipeline Python"]
+  API["FastAPI<br/>sem chave, sem envio"] --> Pipeline
+  UI["Streamlit<br/>sem envio"] --> Pipeline
+  Entra["Grupo Entra ID"] -->|autoriza ou recusa| Pipeline
+  Pipeline -->|preço, stock, imagem| BC["Business Central"]
+  Pipeline -->|rascunho citado| OAI["OpenAI"]
+  Pipeline -->|compõe o interno| Poller
+  Poller -->|só ao comercial| Graph
+  Graph -->|proposta para revisão| Comercial
+  Comercial -->|envio manual| Cliente
+  N8N["n8n harness<br/>não operacional"] -.-> Pipeline
+  LS["LangSmith<br/>avaliação"] -.-> Pipeline

@@ -1,0 +1,1 @@
+"""QuoteGround package."""

@@ -1,0 +1,14 @@
+metric,segment,value,unit,source_note
+avg_quote_hours_low,industry_average,24,hours,GoAutonomous 2026 B2B quote response benchmark (directional)
+avg_quote_hours_high,industry_average,72,hours,GoAutonomous 2026 B2B quote response benchmark (directional)
+buyer_decision_window,buyers,4,hours,Same family of B2B quoting benchmarks; validate in pilot
+dach_avg_response,dach_industrial,17.2,hours,Brixon Group 2026 DACH industrial benchmark
+dach_top_quartile_response,dach_industrial,2.4,hours,Brixon Group 2026 DACH industrial benchmark
+conversion_drop_after_4h,dach_industrial,35,percent,Brixon Group 2026
+conversion_drop_after_24h,dach_industrial,78,percent,Brixon Group 2026
+quote_to_order_low,b2b_mfg_dist,20,percent,GoAutonomous 2026 conversion band
+quote_to_order_high,b2b_mfg_dist,35,percent,GoAutonomous 2026 conversion band
+close_lift_sub_4h,proposals,35,percent,Proposify State of Proposals (secondary summaries; not wholesale-only)
+sales_time_selling,b2b_reps,29,percent,McKinsey B2B sales time allocation (commonly cited)
+distributive_trade_operating_rate,eu_2023,5.8,percent,Eurostat Key figures on European business 2026
+wholesale_value_added_bn,eu_2023,778,EUR_billion,Eurostat Key figures on European business 2026

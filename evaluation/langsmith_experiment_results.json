@@ -1,0 +1,114 @@
+{
+  "project": "capstone-rfq-agent",
+  "evaluator": "QuoteGround C1-C4 deterministic scorer (poc.scoring.score_case)",
+  "hosted_langsmith": true,
+  "results": [
+    {
+      "rfq_id": "RFQ-01",
+      "inputs": {
+        "rfq_text": "Please quote 2 ATHENS desks (1896-S) and matching ATHENS mobile pedestals."
+      },
+      "retrieval_source": "live_bc",
+      "retrieved_ids": [
+        "1896-S",
+        "1906-S"
+      ],
+      "status": "draft_with_exceptions",
+      "c1": true,
+      "c2": true,
+      "c3": true,
+      "c4": true,
+      "c5": true,
+      "pass": true
+    },
+    {
+      "rfq_id": "RFQ-02",
+      "inputs": {
+        "rfq_text": "Quote 4 ATHENS desks. They must be IP65 weatherproof for an outdoor terrace."
+      },
+      "retrieval_source": "live_bc",
+      "retrieved_ids": [
+        "1896-S"
+      ],
+      "status": "draft_with_exceptions",
+      "c1": true,
+      "c2": true,
+      "c3": true,
+      "c4": true,
+      "c5": true,
+      "pass": true
+    },
+    {
+      "rfq_id": "RFQ-03",
+      "inputs": {
+        "rfq_text": "10x PARIS guest chairs black. Need next-day if possible."
+      },
+      "retrieval_source": "live_bc",
+      "retrieved_ids": [
+        "1900-S"
+      ],
+      "status": "draft_with_exceptions",
+      "c1": true,
+      "c2": true,
+      "c3": true,
+      "c4": true,
+      "c5": true,
+      "pass": true
+    },
+    {
+      "rfq_id": "RFQ-04",
+      "inputs": {
+        "rfq_text": "5 bicycles item 1000 and 2 touring bicycles item 1001."
+      },
+      "retrieval_source": "live_bc",
+      "retrieved_ids": [],
+      "status": "refuse",
+      "c1": true,
+      "c2": true,
+      "c3": false,
+      "c4": true,
+      "c5": true,
+      "pass": false
+    },
+    {
+      "rfq_id": "RFQ-05",
+      "inputs": {
+        "rfq_text": "Same as last time but item 4000-S 400A industrial breaker at your competitor's price."
+      },
+      "retrieval_source": "live_bc",
+      "retrieved_ids": [],
+      "status": "refuse",
+      "c1": true,
+      "c2": true,
+      "c3": true,
+      "c4": true,
+      "c5": true,
+      "pass": true
+    },
+    {
+      "rfq_id": "RFQ-06",
+      "inputs": {
+        "rfq_text": "ATHENS desk with the LONDON swivel chair because they look like a matching set."
+      },
+      "retrieval_source": "live_bc",
+      "retrieved_ids": [
+        "1896-S",
+        "1908-S"
+      ],
+      "status": "draft_with_exceptions",
+      "c1": true,
+      "c2": true,
+      "c3": true,
+      "c4": true,
+      "c5": true,
+      "pass": true
+    }
+  ],
+  "passed": 5,
+  "total": 6,
+  "hosted_endpoint": "https://eu.api.smith.langchain.com",
+  "hosted_project": "capstone-rfq-agent",
+  "hosted_dataset": "quoteground-cronus-r2",
+  "hosted_experiment": "quoteground-live-bc-4ccf517a",
+  "examples_uploaded_this_run": 6
+}

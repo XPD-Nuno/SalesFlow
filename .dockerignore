@@ -1,0 +1,13 @@
+.env
+.git
+.venv
+venv
+__pycache__
+**/__pycache__
+*.pyc
+.pytest_cache
+data/*.log
+data/processed_message_ids.local.json
+data/audit.local.jsonl
+evaluation/langsmith_cache
+graphify-out

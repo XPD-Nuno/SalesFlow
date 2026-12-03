@@ -1,0 +1,29 @@
+%%{init: {"theme": "neutral", "sequence": {"actorMargin": 28, "messageMargin": 28, "wrap": true, "width": 180}}}%%
+sequenceDiagram
+  autonumber
+  actor Cliente
+  actor Comercial
+  participant Caixa as Caixa dedicada
+  participant Graph as Microsoft Graph
+  participant Poll as mailbox_service
+  participant Pipe as pipeline
+  participant BC as Business Central
+  participant LLM as OpenAI
+
+  Cliente->>Comercial: Pedido de cotação
+  Comercial->>Caixa: Reencaminha o RFQ
+  loop Ciclo contínuo, dedupe em memória
+    Poll->>Graph: Lista mensagens novas
+    Graph-->>Poll: Mensagem
+    Poll->>Pipe: Valida caixa, grupo, duplicado e loop
+    Pipe->>Pipe: Classifica e extrai referências
+    Pipe->>BC: Consulta artigos, preço, stock e imagem
+    BC-->>Pipe: Linhas verificadas
+    Pipe->>LLM: Pede rascunho só com essas linhas
+    LLM-->>Pipe: JSON citado
+    Pipe->>Pipe: Valida o rascunho e compõe o HTML
+    Poll->>Graph: Envia correio interno só ao comercial
+    Poll->>Graph: Marca a mensagem como processada
+  end
+  Graph-->>Comercial: Proposta para revisão humana
+  Comercial->>Cliente: Envio manual, se o comercial decidir

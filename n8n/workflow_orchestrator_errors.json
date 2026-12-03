@@ -1,0 +1,57 @@
+{
+  "name": "QuoteGround orchestrator errors",
+  "id": "quoteground-orchestrator-errors",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "error-trigger",
+      "name": "Workflow error",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $env.SALESFLOW_ALERT_FROM || 'quoteground@example.test' }}",
+        "toEmail": "={{ $env.SALESFLOW_ALERT_TO || 'ops@example.test' }}",
+        "subject": "QuoteGround workflow error",
+        "emailFormat": "text",
+        "text": "={{ 'workflow error message=' + ($json.execution && $json.execution.error && $json.execution.error.message || 'workflow error') }}"
+      },
+      "id": "email-service-alert",
+      "name": "Email service alert",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        280,
+        300
+      ],
+      "credentials": {
+        "smtp": {
+          "id": "placeholder-smtp-attach-in-n8n",
+          "name": "SalesFlow alert SMTP (attach in n8n)"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Workflow error": {
+      "main": [
+        [
+          {
+            "node": "Email service alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
