@@ -1,0 +1,8 @@
+{
+  "name": "salesflow-local-n8n",
+  "private": true,
+  "description": "n8n pin for the Windows PC. Same 1.123.89 release as the VPS service. Installed in this folder, not globally.",
+  "dependencies": {
+    "n8n": "1.123.89"
+  }
+}

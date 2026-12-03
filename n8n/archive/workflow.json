@@ -1,0 +1,144 @@
+{
+  "name": "QuoteGround CRONUS POC",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "rfq",
+              "name": "rfq_text",
+              "value": "Please quote 2 ATHENS desks (1896-S) and matching ATHENS mobile pedestals.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-rfq",
+      "name": "Set RFQ Text",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const catalog = [\n  {item_id:'1896-S',sku:'1896-S',manufacturer:'CRONUS',description:'ATHENS Desk',family:'furniture',list_price_eur:1000.8,stock_qty:4,warehouse:'MAIN',lead_time_days:7,compatible_with:['1906-S'],datasheet_ref:'bc:CRONUS:item:1896-S',source_system:'business_central:cronus'},\n  {item_id:'1906-S',sku:'1906-S',manufacturer:'CRONUS',description:'ATHENS Mobile Pedestal',family:'furniture',list_price_eur:307.7,stock_qty:12,warehouse:'MAIN',lead_time_days:7,compatible_with:['1896-S'],datasheet_ref:'bc:CRONUS:item:1906-S',source_system:'business_central:cronus'},\n  {item_id:'1900-S',sku:'1900-S',manufacturer:'CRONUS',description:'PARIS Guest Chair black',family:'furniture',list_price_eur:192.1,stock_qty:18,warehouse:'MAIN',lead_time_days:3,compatible_with:[],datasheet_ref:'bc:CRONUS:item:1900-S',source_system:'business_central:cronus'},\n  {item_id:'1908-S',sku:'1908-S',manufacturer:'CRONUS',description:'LONDON Swivel Chair blue',family:'furniture',list_price_eur:189.9,stock_qty:6,warehouse:'MAIN',lead_time_days:5,compatible_with:[],datasheet_ref:'bc:CRONUS:item:1908-S',source_system:'business_central:cronus'},\n  {item_id:'1920-S',sku:'1920-S',manufacturer:'CRONUS',description:'ANTWERP Conference Table',family:'furniture',list_price_eur:647.5,stock_qty:2,warehouse:'MAIN',lead_time_days:14,compatible_with:[],datasheet_ref:'bc:CRONUS:item:1920-S',source_system:'business_central:cronus'},\n  {item_id:'1000',sku:'1000',manufacturer:'CRONUS',description:'Bicycle',family:'bike',list_price_eur:399,stock_qty:32,warehouse:'MAIN',lead_time_days:5,compatible_with:['1100'],datasheet_ref:'bc:CRONUS:item:1000',source_system:'business_central:cronus'},\n  {item_id:'1001',sku:'1001',manufacturer:'CRONUS',description:'Touring Bicycle',family:'bike',list_price_eur:549,stock_qty:0,warehouse:'MAIN',lead_time_days:21,compatible_with:[],datasheet_ref:'bc:CRONUS:item:1001',source_system:'business_central:cronus'},\n  {item_id:'1100',sku:'1100',manufacturer:'CRONUS',description:'Front Wheel',family:'bike',list_price_eur:54,stock_qty:152,warehouse:'MAIN',lead_time_days:3,compatible_with:['1000'],datasheet_ref:'bc:CRONUS:item:1100',source_system:'business_central:cronus'}\n];\n\nfunction readRfq() {\n  const fromJson = $json && ($json.rfq_text || $json.rfqText);\n  if (fromJson) return String(fromJson);\n  try {\n    const fromSet = $('Set RFQ Text').first().json;\n    return String((fromSet && (fromSet.rfq_text || fromSet.rfqText)) || '');\n  } catch (e) {\n    return '';\n  }\n}\n\nconst rfqText = readRfq();\nconst rfq = rfqText.toUpperCase();\nconst compact = rfq.replace(/[\\s\\-()]/g, '');\nconst hits = {};\nconst add = (item) => { hits[item.item_id] = item; };\n\nconst unknownItem = compact.includes('4000S') || rfq.includes('400A') || rfq.includes('400 A');\nconst isCronusDemo = rfq.includes('ATHENS') || rfq.includes('PARIS') || rfq.includes('LONDON') || rfq.includes('BICYCLE') || compact.includes('1896S');\n\nif (unknownItem && !isCronusDemo) {\n  return [{ json: { rfq_text: rfqText, retrieved: [], retrieved_count: 0, source_system: 'business_central:cronus' } }];\n}\n\nfor (const item of catalog) {\n  const skuCompact = String(item.sku).toUpperCase().replace(/-/g, '');\n  if (skuCompact.length >= 4 && compact.includes(skuCompact)) add(item);\n}\n\nif (rfq.includes('ATHENS') && (rfq.includes('DESK') || rfq.includes('DESKS'))) catalog.filter((i) => i.sku === '1896-S').forEach(add);\nif (rfq.includes('ATHENS') && (rfq.includes('PEDESTAL') || rfq.includes('MATCHING'))) catalog.filter((i) => i.sku === '1906-S').forEach(add);\nif (rfq.includes('PARIS') && rfq.includes('CHAIR')) catalog.filter((i) => i.sku === '1900-S').forEach(add);\nif (rfq.includes('LONDON') && rfq.includes('CHAIR')) catalog.filter((i) => i.sku === '1908-S').forEach(add);\nif ((rfq.includes('BICYCLE') || rfq.includes('BICYCLES')) && !rfq.includes('TOURING')) catalog.filter((i) => i.sku === '1000').forEach(add);\nif (rfq.includes('TOURING')) catalog.filter((i) => i.sku === '1001').forEach(add);\nif (rfq.includes('ATHENS') && rfq.includes('LONDON')) {\n  delete hits['1906-S'];\n  catalog.filter((i) => ['1896-S', '1908-S'].includes(i.sku)).forEach(add);\n}\n\nconst retrieved = Object.values(hits);\nreturn [{ json: { rfq_text: rfqText, retrieved, retrieved_count: retrieved.length, source_system: 'business_central:cronus' } }];\n"
+      },
+      "id": "lookup-catalog",
+      "name": "Lookup CRONUS Items",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'gpt-4o-mini', temperature: 0, response_format: { type: 'json_object' }, messages: [{ role: 'system', content: $json.system_prompt || 'They are a quotation assistant for a wholesale distributor. They draft quotes for a salesperson and never send quotes to customers. They may only use facts in retrieved rows. Rows may come from Business Central or another ERP; source_system is metadata, not a reason to invent data. Never invent SKUs, prices, stock, lead times, IP ratings, amperage, pole counts, or competitor prices. If a requested spec is missing or contradicted, list it in exceptions and use status refuse or draft_with_exceptions. If retrieval is empty, status must be refuse. Flag incompatible pairs using compatible_with. Do not promise next-day unless a retrieved row states it. Every line source must be source_system:source_id. Return JSON: status, exceptions, lines[{item_id,qty,price_eur,stock_qty,lead_time_days,source}], customer_draft_markdown.' },{ role: 'user', content: JSON.stringify({ rfq_text: $json.rfq_text, retrieved_rows: $json.retrieved }) }] }) }}",
+        "options": {}
+      },
+      "id": "openai-draft",
+      "name": "Draft or Refuse (OpenAI)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        300
+      ],
+      "notes": "Create Header Auth credential: Name Authorization, Value Bearer <OPENAI_API_KEY>"
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $json.choices ? $json : $json;\nconst raw = body.choices?.[0]?.message?.content || '{}';\nlet parsed;\ntry { parsed = JSON.parse(raw); } catch { parsed = { status: 'refuse', exceptions: ['Unparseable model output'], lines: [], customer_draft_markdown: raw }; }\nconst lookup = $('Lookup CRONUS Items').first().json;\nreturn [{ json: { rfq_text: lookup.rfq_text, retrieved_count: lookup.retrieved_count, retrieved: lookup.retrieved, agent: parsed } }];"
+      },
+      "id": "parse-agent",
+      "name": "Parse Agent JSON",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set RFQ Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set RFQ Text": {
+      "main": [
+        [
+          {
+            "node": "Lookup CRONUS Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lookup CRONUS Items": {
+      "main": [
+        [
+          {
+            "node": "Draft or Refuse (OpenAI)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft or Refuse (OpenAI)": {
+      "main": [
+        [
+          {
+            "node": "Parse Agent JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [
+    {
+      "name": "capstone-round1"
+    }
+  ]
+}

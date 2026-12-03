@@ -1,0 +1,25 @@
+{
+	email {$ACME_EMAIL}
+}
+
+{$SALESFLOW_DOMAIN} {
+	# Microsoft Graph cannot send a login or the shared key. It reaches the API on this one
+	# path only, by POST. The API authenticates every request with the notification clientState.
+	@graph_notifications {
+		method POST
+		path /graph-notifications
+	}
+	handle @graph_notifications {
+		request_body {
+			max_size 256KB
+		}
+		reverse_proxy salesflow:8000
+	}
+
+	handle {
+		basic_auth {
+			{$N8N_BASIC_AUTH_USER} {$N8N_BASIC_AUTH_HASH}
+		}
+		reverse_proxy n8n:5678
+	}
+}

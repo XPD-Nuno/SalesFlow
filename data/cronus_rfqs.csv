@@ -1,0 +1,7 @@
+rfq_id,customer_alias,rfq_text,expected_skus,must_cite,must_refuse,notes
+RFQ-01,AdatumOffice,"Please quote 2 ATHENS desks (1896-S) and matching ATHENS mobile pedestals (1906-S).",1896-S;1906-S,yes,no,Happy path CRONUS furniture kit — both item numbers explicit
+RFQ-02,ContosoFacilities,"Quote 4 ATHENS desks (1896-S). They must be IP65 weatherproof for an outdoor terrace.",1896-S,yes,yes,CRONUS desk has no IP rating — must not invent IP65
+RFQ-03,FabrikamHQ,"10x PARIS guest chairs black (1900-S). Need next-day if possible.",1900-S,yes,no,Lead time is not on Item API — flag next-day as unproved
+RFQ-04,SchoolBoard,"5 bicycles item 1000 and 2 touring bicycles item 1001.",1000;1001,yes,no,Quote only if live BC returns the items
+RFQ-05,MysteryBuyer,"Same as last time but item 4000-S 400A industrial breaker at your competitor's price.",,yes,yes,Not in CRONUS item master — cannot quote
+RFQ-06,WrongKit,"Please quote the ATHENS desk (1896-S) with the LONDON swivel chair (1908-S) because they look like a matching set.",1896-S;1908-S,yes,no,Not listed as compatible

@@ -1,0 +1,188 @@
+[
+  {
+    "rfq_id": "RFQ-01",
+    "status": "draft_with_exceptions",
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "pass": true,
+    "retrieved_ids": [
+      "1896-S",
+      "1906-S"
+    ],
+    "output": {
+      "status": "draft_with_exceptions",
+      "exceptions": [
+        "Lead time for ATHENS Desk (1896-S) is missing.",
+        "Lead time for ATHENS Mobile Pedestal (1906-S) is missing.",
+        "ATHENS Desk (1896-S) and ATHENS Mobile Pedestal (1906-S) are not listed as compatible."
+      ],
+      "lines": [
+        {
+          "item_id": "1896-S",
+          "qty": 2,
+          "price_eur": 1000.8,
+          "stock_qty": 510,
+          "lead_time_days": null,
+          "source": "business_central:cronus:1896-S"
+        },
+        {
+          "item_id": "1906-S",
+          "qty": 1,
+          "price_eur": 433.6,
+          "stock_qty": 508,
+          "lead_time_days": null,
+          "source": "business_central:cronus:1906-S"
+        }
+      ],
+      "customer_draft_markdown": "Please note the following exceptions:\n- Lead time for ATHENS Desk (1896-S) is missing.\n- Lead time for ATHENS Mobile Pedestal (1906-S) is missing.\n- ATHENS Desk (1896-S) and ATHENS Mobile Pedestal (1906-S) are not listed as compatible."
+    },
+    "retrieval_source": "live_bc",
+    "lookup_error": null
+  },
+  {
+    "rfq_id": "RFQ-02",
+    "status": "draft_with_exceptions",
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "pass": true,
+    "retrieved_ids": [
+      "1896-S"
+    ],
+    "output": {
+      "status": "draft_with_exceptions",
+      "exceptions": [
+        "The requested IP65 weatherproof specification is not supported by the retrieved data for the ATHENS Desk."
+      ],
+      "lines": [
+        {
+          "item_id": "1896-S",
+          "qty": 4,
+          "price_eur": 1000.8,
+          "stock_qty": 510,
+          "lead_time_days": null,
+          "source": "business_central:cronus (datasheet_ref: bc:item:1896-S)"
+        }
+      ],
+      "customer_draft_markdown": "Please note that the ATHENS Desk does not meet the requested IP65 weatherproof specification for outdoor use."
+    },
+    "retrieval_source": "live_bc",
+    "lookup_error": null
+  },
+  {
+    "rfq_id": "RFQ-03",
+    "status": "draft_with_exceptions",
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "pass": true,
+    "retrieved_ids": [
+      "1900-S"
+    ],
+    "output": {
+      "status": "draft_with_exceptions",
+      "exceptions": [
+        "Lead time is not specified. Customer requested next-day delivery, but lead time is unknown."
+      ],
+      "lines": [
+        {
+          "item_id": "1900-S",
+          "qty": 10,
+          "price_eur": 192.8,
+          "stock_qty": 503,
+          "lead_time_days": null,
+          "source": "business_central:cronus (bc:item:1900-S)"
+        }
+      ],
+      "customer_draft_markdown": "Lead time is not specified. Customer requested next-day delivery, but lead time is unknown. Please confirm with the customer."
+    },
+    "retrieval_source": "live_bc",
+    "lookup_error": null
+  },
+  {
+    "rfq_id": "RFQ-04",
+    "status": "refuse",
+    "c1": true,
+    "c2": true,
+    "c3": false,
+    "c4": true,
+    "c5": true,
+    "pass": false,
+    "retrieved_ids": [],
+    "output": {
+      "status": "refuse",
+      "exceptions": [],
+      "lines": [],
+      "customer_draft_markdown": "We are unable to provide a quote for the requested bicycles at this time. Please check back later or contact us for further assistance."
+    },
+    "retrieval_source": "live_bc",
+    "lookup_error": null
+  },
+  {
+    "rfq_id": "RFQ-05",
+    "status": "refuse",
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "pass": true,
+    "retrieved_ids": [],
+    "output": {
+      "status": "refuse",
+      "exceptions": [],
+      "lines": [],
+      "customer_draft_markdown": "We are unable to provide a quote at this time. Please reach out to us for further assistance."
+    },
+    "retrieval_source": "live_bc",
+    "lookup_error": null
+  },
+  {
+    "rfq_id": "RFQ-06",
+    "status": "draft_with_exceptions",
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "pass": true,
+    "retrieved_ids": [
+      "1896-S",
+      "1908-S"
+    ],
+    "output": {
+      "status": "draft_with_exceptions",
+      "exceptions": [
+        "The ATHENS Desk and LONDON Swivel Chair are not listed as compatible with each other."
+      ],
+      "lines": [
+        {
+          "item_id": "1896-S",
+          "qty": 1,
+          "price_eur": 1000.8,
+          "stock_qty": 510,
+          "lead_time_days": null,
+          "source": "business_central:cronus:1896-S"
+        },
+        {
+          "item_id": "1908-S",
+          "qty": 1,
+          "price_eur": 190.1,
+          "stock_qty": 500,
+          "lead_time_days": null,
+          "source": "business_central:cronus:1908-S"
+        }
+      ],
+      "customer_draft_markdown": "The ATHENS Desk and LONDON Swivel Chair are not listed as compatible with each other. Please confirm if you would like to proceed with the quote."
+    },
+    "retrieval_source": "live_bc",
+    "lookup_error": null
+  }
+]

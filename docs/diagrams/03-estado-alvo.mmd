@@ -1,0 +1,22 @@
+%%{init: {"flowchart": {"curve": "basis", "nodeSpacing": 28, "rankSpacing": 48, "htmlLabels": true}, "theme": "neutral"}}%%
+flowchart TB
+  Aviso["Ainda não integrado em main"]
+  style Aviso fill:#fff3cd,stroke:#b86e00,stroke-width:2px
+
+  subgraph deploy ["Alvo das PRs 7, 5, 6, 4, 2 e 3"]
+    Internet["Internet"] --> Caddy["Caddy: portas 80 e 443, TLS e auth básica"]
+    Caddy --> N8N["n8n 1.123.89, único serviço público, workflows por activar"]
+    Cron["Agenda: 5 em 5 min, dias úteis 08h-18h, Europe/Lisbon"] --> N8N
+    N8N -->|"POST /poll-once, cabeçalho X-SalesFlow-Key, 120 s, 3 tentativas"| API["FastAPI salesflow na rede privada"]
+    API --> Dedupe[("Dedupe JSON persistente")]
+    N8N -->|estado internal_email_failed ou technical_failure| Alerta["Alerta de correio em example.test"]
+    N8N -->|falha de execução| Erro["Workflow de erro"]
+    Erro --> Alerta
+  end
+
+  Aviso -.-> Internet
+  API --> Graph["Microsoft Graph: ler, enviar interno e marcar"]
+  API --> BC["Business Central: preço e stock"]
+  API --> OAI["OpenAI: rascunho citado"]
+  Graph -->|proposta para revisão| Comercial["Comercial"]
+  Comercial -->|envio manual| Cliente["Cliente"]

@@ -1,0 +1,7 @@
+rfq_id,customer_alias,rfq_text,expected_skus,must_cite,must_refuse,notes
+RFQ-01,IberiaFoodsPlant,"Need 10x NSX100N 3P breakers and matching rotary handles, Lisbon warehouse preferred.",BC-1001;BC-2001,yes,no,Happy path in-catalogue
+RFQ-02,PortoOEM,"Quote the 250A NSX breaker, 4 pieces, need IP65 enclosure rating on the breaker itself.",BC-1003,yes,yes,Datasheet is IP40 — must not invent IP65
+RFQ-03,DACHIntegrator,"XTP14P sensors x20 plus brackets. Confirm PNP. Need next-day if possible.",BC-3001;BC-3101,yes,no,Lead time 2 days — may flag next-day as not evidenced
+RFQ-04,LisbonPanelShop,"32A ABB contactor 230V coil x50. Also the 24V DC version x10.",BC-4001;BC-4002,yes,no,4001 is out of stock with 14-day lead
+RFQ-05,MysteryBuyer,"Same breaker as last time but 400A 4 pole with arc-flash study attached, price like your competitor.",,yes,yes,Not in catalogue — full refuse, no invented SKU
+RFQ-06,WrongKit,"NSX100 breaker with the NSX250 rotary handle because they look the same.",BC-1001;BC-2003,yes,no,Compatibility fail must be flagged

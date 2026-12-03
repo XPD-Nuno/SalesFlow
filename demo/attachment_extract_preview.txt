@@ -1,0 +1,13 @@
+## sample_rfq.pdf
+Please quote 2 ATHENS desks (1896-S) and 2 pedestals (1906-S).
+
+## sample_rfq.docx
+Please quote 2 ATHENS desks (1896-S) and 2 pedestals (1906-S).
+1896-S | 2
+
+## sample_rfq.xlsx
+[sheet:RFQ]
+Please quote
+Item | Qty
+1896-S | 2
+1906-S | 2

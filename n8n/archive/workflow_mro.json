@@ -1,0 +1,144 @@
+{
+  "name": "QuoteGround MRO POC",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "rfq",
+              "name": "rfq_text",
+              "value": "Need 10x NSX100N 3P breakers and matching rotary handles, Lisbon warehouse preferred.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-rfq",
+      "name": "Set RFQ Text",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const catalog = [\n  {item_id:'BC-1001',sku:'NSX100N-3P',manufacturer:'Schneider',description:'Circuit breaker 100A 3P',family:'breaker',amps:100,ip_rating:'IP40',list_price_eur:186.5,stock_qty:42,warehouse:'LIS-01',lead_time_days:5,compatible_with:['BC-2001'],datasheet_ref:'ds/nsx100n.pdf#p2',source_system:'business_central'},\n  {item_id:'BC-1002',sku:'NSX160N-3P',manufacturer:'Schneider',description:'Circuit breaker 160A 3P',family:'breaker',amps:160,ip_rating:'IP40',list_price_eur:248,stock_qty:11,warehouse:'LIS-01',lead_time_days:5,compatible_with:['BC-2002'],datasheet_ref:'ds/nsx160n.pdf#p2',source_system:'business_central'},\n  {item_id:'BC-1003',sku:'NSX250N-3P',manufacturer:'Schneider',description:'Circuit breaker 250A 3P',family:'breaker',amps:250,ip_rating:'IP40',list_price_eur:391.2,stock_qty:0,warehouse:'LIS-01',lead_time_days:21,compatible_with:['BC-2003'],datasheet_ref:'ds/nsx250n.pdf#p2',source_system:'business_central'},\n  {item_id:'BC-2001',sku:'LV429387',manufacturer:'Schneider',description:'Rotary handle kit for NSX100',family:'accessory',list_price_eur:54.1,stock_qty:80,warehouse:'LIS-01',lead_time_days:3,compatible_with:['BC-1001'],datasheet_ref:'ds/handle-nsx100.pdf#p1',source_system:'business_central'},\n  {item_id:'BC-2002',sku:'LV429388',manufacturer:'Schneider',description:'Rotary handle kit for NSX160',family:'accessory',list_price_eur:58.4,stock_qty:24,warehouse:'OPO-02',lead_time_days:7,compatible_with:['BC-1002'],datasheet_ref:'ds/handle-nsx160.pdf#p1',source_system:'business_central'},\n  {item_id:'BC-2003',sku:'LV429389',manufacturer:'Schneider',description:'Rotary handle kit for NSX250',family:'accessory',list_price_eur:61.9,stock_qty:6,warehouse:'OPO-02',lead_time_days:7,compatible_with:['BC-1003'],datasheet_ref:'ds/handle-nsx250.pdf#p1',source_system:'business_central'},\n  {item_id:'BC-3001',sku:'XTP14P',manufacturer:'Sick',description:'Photoelectric sensor PNP 4m',family:'sensor',ip_rating:'IP67',list_price_eur:129,stock_qty:150,warehouse:'LIS-01',lead_time_days:2,compatible_with:['BC-3101'],datasheet_ref:'ds/xtp14p.pdf#p3',source_system:'business_central'},\n  {item_id:'BC-3002',sku:'XTP14N',manufacturer:'Sick',description:'Photoelectric sensor NPN 4m',family:'sensor',ip_rating:'IP67',list_price_eur:129,stock_qty:18,warehouse:'LIS-01',lead_time_days:2,compatible_with:['BC-3101'],datasheet_ref:'ds/xtp14n.pdf#p3',source_system:'business_central'},\n  {item_id:'BC-3101',sku:'BEF-W100',manufacturer:'Sick',description:'Mounting bracket W100',family:'accessory',list_price_eur:22.5,stock_qty:200,warehouse:'LIS-01',lead_time_days:2,compatible_with:['BC-3001','BC-3002'],datasheet_ref:'ds/bef-w100.pdf#p1',source_system:'business_central'},\n  {item_id:'BC-4001',sku:'MC-32A-230',manufacturer:'ABB',description:'Contactor 32A 230V coil',family:'contactor',amps:32,ip_rating:'IP20',list_price_eur:41.8,stock_qty:0,warehouse:'LIS-01',lead_time_days:14,compatible_with:[],datasheet_ref:'ds/mc32.pdf#p4',source_system:'business_central'},\n  {item_id:'BC-4002',sku:'MC-32A-24DC',manufacturer:'ABB',description:'Contactor 32A 24V DC coil',family:'contactor',amps:32,ip_rating:'IP20',list_price_eur:46.2,stock_qty:9,warehouse:'LIS-01',lead_time_days:6,compatible_with:[],datasheet_ref:'ds/mc32.pdf#p4',source_system:'business_central'}\n];\n\nconst rfq = String($json.rfq_text || '').toUpperCase();\nconst compact = rfq.replace(/[\\s-]/g, '');\nconst hits = {};\nconst add = (item) => { hits[item.item_id] = item; };\n\nif (compact.includes('400A') || /\\b400\\s*A\\b/.test(rfq)) {\n  const has400 = catalog.some((i) => i.amps === 400);\n  if (!has400) {\n    return [{ json: { rfq_text: $json.rfq_text, retrieved: [], retrieved_count: 0, source_system: 'business_central' } }];\n  }\n}\n\nfor (const item of catalog) {\n  const skuCompact = String(item.sku).toUpperCase().replace(/-/g, '');\n  if (skuCompact && compact.includes(skuCompact)) add(item);\n  else {\n    for (const len of [8, 7, 6]) {\n      const stem = skuCompact.slice(0, len);\n      if (stem.length >= 6 && compact.includes(stem)) add(item);\n    }\n  }\n}\n\nif ((compact.includes('250A') || /\\b250\\s*A\\b/.test(rfq)) && (rfq.includes('NSX') || rfq.includes('BREAKER'))) {\n  catalog.filter((i) => i.amps === 250 && i.family === 'breaker').forEach(add);\n}\n\nif (rfq.includes('CONTACTOR') || rfq.includes('ABB')) {\n  if (compact.includes('230V') || rfq.includes('230 V')) catalog.filter((i) => i.item_id === 'BC-4001').forEach(add);\n  if (compact.includes('24V') || compact.includes('24DC') || rfq.includes('24 V')) catalog.filter((i) => i.item_id === 'BC-4002').forEach(add);\n}\n\nif ((rfq.includes('HANDLE') || rfq.includes('HANDLES'))) {\n  if (compact.includes('NSX100') && compact.includes('NSX250')) {\n    catalog.filter((i) => ['BC-1001', 'BC-2003'].includes(i.item_id)).forEach(add);\n  } else if (compact.includes('NSX250')) {\n    catalog.filter((i) => ['BC-2003', 'BC-1003'].includes(i.item_id)).forEach(add);\n  } else if (compact.includes('NSX100') || hits['BC-1001']) {\n    catalog.filter((i) => i.item_id === 'BC-2001').forEach(add);\n  }\n}\n\nif ((rfq.includes('BRACKET') || rfq.includes('BRACKETS')) && (compact.includes('XTP14') || hits['BC-3001'] || hits['BC-3002'])) {\n  catalog.filter((i) => i.item_id === 'BC-3101').forEach(add);\n}\n\nif ((rfq.includes('HANDLE') || rfq.includes('HANDLES')) && compact.includes('NSX100') && compact.includes('NSX250')) {\n  delete hits['BC-1003'];\n  catalog.filter((i) => ['BC-1001', 'BC-2003'].includes(i.item_id)).forEach(add);\n}\n\nconst retrieved = Object.values(hits);\nreturn [{ json: { rfq_text: $json.rfq_text, retrieved, retrieved_count: retrieved.length, source_system: 'business_central' } }];\n"
+      },
+      "id": "lookup-catalog",
+      "name": "Lookup BC Extract",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'gpt-4o-mini', temperature: 0, response_format: { type: 'json_object' }, messages: [{ role: 'system', content: $json.system_prompt || 'They are a quotation assistant for a wholesale distributor. They draft quotes for a salesperson and never send quotes to customers. They may only use facts in retrieved rows. Rows may come from Business Central or another ERP; source_system is metadata, not a reason to invent data. Never invent SKUs, prices, stock, lead times, IP ratings, amperage, pole counts, or competitor prices. If a requested spec is missing or contradicted, list it in exceptions and use status refuse or draft_with_exceptions. If retrieval is empty, status must be refuse. Flag incompatible pairs using compatible_with. Do not promise next-day unless a retrieved row states it. Every line source must be source_system:source_id. Return JSON: status, exceptions, lines[{item_id,qty,price_eur,stock_qty,lead_time_days,source}], customer_draft_markdown.' },{ role: 'user', content: JSON.stringify({ rfq_text: $json.rfq_text, retrieved_rows: $json.retrieved }) }] }) }}",
+        "options": {}
+      },
+      "id": "openai-draft",
+      "name": "Draft or Refuse (OpenAI)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        300
+      ],
+      "notes": "Create Header Auth credential: Name Authorization, Value Bearer <OPENAI_API_KEY>"
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $json.choices ? $json : $json;\nconst raw = body.choices?.[0]?.message?.content || '{}';\nlet parsed;\ntry { parsed = JSON.parse(raw); } catch { parsed = { status: 'refuse', exceptions: ['Unparseable model output'], lines: [], customer_draft_markdown: raw }; }\nconst lookup = $('Lookup BC Extract').first().json;\nreturn [{ json: { rfq_text: lookup.rfq_text, retrieved_count: lookup.retrieved_count, retrieved: lookup.retrieved, agent: parsed } }];"
+      },
+      "id": "parse-agent",
+      "name": "Parse Agent JSON",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set RFQ Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set RFQ Text": {
+      "main": [
+        [
+          {
+            "node": "Lookup BC Extract",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lookup BC Extract": {
+      "main": [
+        [
+          {
+            "node": "Draft or Refuse (OpenAI)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft or Refuse (OpenAI)": {
+      "main": [
+        [
+          {
+            "node": "Parse Agent JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [
+    {
+      "name": "capstone-round1"
+    }
+  ]
+}

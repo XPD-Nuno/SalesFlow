@@ -1,0 +1,13 @@
+assumption,value,unit
+inside_sales_fte,6,people
+weeks_per_year,46,weeks
+hours_per_week_quoting,12,hours
+loaded_cost_per_hour,35,EUR
+rfqs_per_month,420,rfqs
+avg_quote_value,4800,EUR
+current_win_rate,0.22,ratio
+pilot_win_rate,0.25,ratio
+wrong_quote_rate,0.04,ratio
+cost_per_wrong_order,850,EUR
+target_draft_minutes,15,minutes
+current_draft_hours,6,hours

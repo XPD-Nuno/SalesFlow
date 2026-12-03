@@ -1,0 +1,12 @@
+item_id,sku,manufacturer,description,family,amps,ip_rating,list_price_eur,stock_qty,warehouse,lead_time_days,compatible_with,datasheet_ref
+BC-1001,NSX100N-3P,Schneider,Circuit breaker 100A 3P,breaker,100,IP40,186.50,42,LIS-01,5,BC-2001,ds/nsx100n.pdf#p2
+BC-1002,NSX160N-3P,Schneider,Circuit breaker 160A 3P,breaker,160,IP40,248.00,11,LIS-01,5,BC-2002,ds/nsx160n.pdf#p2
+BC-1003,NSX250N-3P,Schneider,Circuit breaker 250A 3P,breaker,250,IP40,391.20,0,LIS-01,21,BC-2003,ds/nsx250n.pdf#p2
+BC-2001,LV429387,Schneider,Rotary handle kit for NSX100,accessory,,,54.10,80,LIS-01,3,BC-1001,ds/handle-nsx100.pdf#p1
+BC-2002,LV429388,Schneider,Rotary handle kit for NSX160,accessory,,,58.40,24,OPO-02,7,BC-1002,ds/handle-nsx160.pdf#p1
+BC-2003,LV429389,Schneider,Rotary handle kit for NSX250,accessory,,,61.90,6,OPO-02,7,BC-1003,ds/handle-nsx250.pdf#p1
+BC-3001,XTP14P,Sick,Photoelectric sensor PNP 4m,sensor,,IP67,129.00,150,LIS-01,2,BC-3101,ds/xtp14p.pdf#p3
+BC-3002,XTP14N,Sick,Photoelectric sensor NPN 4m,sensor,,IP67,129.00,18,LIS-01,2,BC-3101,ds/xtp14n.pdf#p3
+BC-3101,BEF-W100,Sick,Mounting bracket W100,accessory,,,22.50,200,LIS-01,2,BC-3001;BC-3002,ds/bef-w100.pdf#p1
+BC-4001,MC-32A-230,ABB,Contactor 32A 230V coil,contactor,32,IP20,41.80,0,LIS-01,14,,ds/mc32.pdf#p4
+BC-4002,MC-32A-24DC,ABB,Contactor 32A 24V DC coil,contactor,32,IP20,46.20,9,LIS-01,6,,ds/mc32.pdf#p4

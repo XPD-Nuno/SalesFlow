@@ -1,0 +1,8 @@
+{
+  "hosted_langsmith": true,
+  "hosted_endpoint": "https://eu.api.smith.langchain.com",
+  "hosted_project": "capstone-rfq-agent",
+  "hosted_dataset": "quoteground-cronus-r2",
+  "hosted_experiment": "quoteground-live-bc-4ccf517a",
+  "examples_uploaded_this_run": 6
+}

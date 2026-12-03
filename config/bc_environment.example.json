@@ -1,0 +1,13 @@
+{
+  "_comment": "Copy to bc.local.json (gitignored) or set the same keys in .env. Leave tenant_id and company_id empty in git. Do not store BC About-page session ids or user telemetry ids.",
+  "tenant_id": "",
+  "environment": "Production",
+  "country": "US",
+  "product_version_note": "Placeholder for a CRONUS demo company. Fill tenant and company locally.",
+  "api_version": "v2.0",
+  "company_name_contains": "CRONUS",
+  "company_id": "",
+  "currency_code": "",
+  "client_id": "",
+  "client_secret": ""
+}
